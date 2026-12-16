@@ -18,12 +18,12 @@
       <div class="workspace-switch"><span class="workspace-avatar">S</span><span><b>Studio workspace</b><small>Production team</small></span><span class="chevron">⌄</span></div>
       <nav class="side-nav" aria-label="Main navigation">
         <p class="nav-caption">Workspace</p>
-        <a class="nav-item active" href="#overview" data-view="overview"><span class="nav-icon">◫</span> Overview <span class="nav-count">50</span></a>
-        <a class="nav-item" href="#all-work" data-view="all-work"><span class="nav-icon">▤</span> All work</a>
-        <a class="nav-item" href="#clients" data-view="clients"><span class="nav-icon">◉</span> Clients</a>
-        <a class="nav-item" href="#work-types" data-view="work-types"><span class="nav-icon">▦</span> Work types</a>
+        <a class="nav-item active" href="#overview" data-view="overview" aria-label="Overview" title="Overview"><span class="nav-icon">◫</span><span class="nav-label">Overview</span><span class="nav-count">50</span></a>
+        <a class="nav-item" href="#all-work" data-view="all-work" aria-label="All work" title="All work"><span class="nav-icon">▤</span><span class="nav-label">All work</span></a>
+        <a class="nav-item" href="#clients" data-view="clients" aria-label="Clients" title="Clients"><span class="nav-icon">◉</span><span class="nav-label">Clients</span></a>
+        <a class="nav-item" href="#work-types" data-view="work-types" aria-label="Work types" title="Work types"><span class="nav-icon">▦</span><span class="nav-label">Work types</span></a>
         <p class="nav-caption nav-caption-spaced">Your studio</p>
-        <a class="nav-item" href="#weekly" data-view="weekly"><span class="nav-icon">↗</span> Weekly pulse </a>
+        <a class="nav-item" href="#weekly" data-view="weekly" aria-label="Weekly pulse" title="Weekly pulse"><span class="nav-icon">↗</span><span class="nav-label">Weekly pulse</span></a>
         <div class="sidebar-rule"></div>
         <p class="nav-caption">Clients</p>
         <div id="client-links" class="client-nav"></div>
@@ -60,7 +60,7 @@
 
         <section class="checkin-panel">
           <div class="checkin-heading"><div><p class="eyebrow">CURRENT WORKLOAD</p><h2>Studio snapshot<span class="heading-period">.</span></h2></div><span class="snapshot-tag">AS OF 20 NOV 2026</span></div>
-          <div class="checkin-content"><div class="checkin-message"><span class="checkin-icon">✳</span><div><b>Here’s where the studio stands.</b><p id="checkin-copy">The supplied brief contains a current task snapshot, not a timestamped activity log. This summary highlights the live workload without inventing changes.</p></div></div><div class="checkin-stats"><div><b id="checkin-review">—</b><span>Awaiting client review</span></div><div><b id="checkin-blocked">—</b><span>Currently blocked</span></div><div><b id="checkin-active">—</b><span>Still in motion</span></div></div></div>
+          <div class="checkin-content"><div class="checkin-message"><div><b>Here’s where the studio stands.</b><p id="checkin-copy">The supplied brief contains a current task snapshot, not a timestamped activity log. This summary highlights the live workload without inventing changes.</p></div></div><div class="checkin-stats"><div><b id="checkin-review">—</b><span>Awaiting client review</span></div><div><b id="checkin-blocked">—</b><span>Currently blocked</span></div><div><b id="checkin-active">—</b><span>Still in motion</span></div></div></div>
         </section>
 
         <section class="handoff-workspace" aria-label="Shift handoff"><section class="handoff-note" aria-label="Note for tomorrow"><div class="handoff-top"><b>For tomorrow</b><span>STICKY NOTE ✳</span></div><textarea id="handoff-input" rows="3" maxlength="500" placeholder="Leave your next-shift self a note…"></textarea><div class="handoff-bottom"><small>Type or dictate with Wispr Flow.</small><button type="button" class="handoff-save" id="save-handoff">Save note ↗</button></div><small class="handoff-status" id="handoff-status" aria-live="polite"></small></section></section>
