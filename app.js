@@ -141,7 +141,7 @@ function renderAll() {
   renderMetrics(); renderQueue(); renderUpcoming("#upcoming-list",5); renderClients(); renderTypes(); populateFilters(); renderTable(); renderWeekly();
 }
 function navigate(view) {
-  metricFilter="";
+  if(view!=="all-work") metricFilter="";
   activeView=view;
   const pages={overview:"#overview","all-work":"#all-work-page",clients:"#clients-page","work-types":"#work-types-page",weekly:"#weekly-page"};
   Object.values(pages).forEach((selector)=>$(selector).classList.add("hidden"));
