@@ -134,7 +134,6 @@ function renderWeekly() {
 }
 function renderAll() {
   renderMetrics(); renderQueue(); renderUpcoming("#upcoming-list",5); renderClients(); renderTypes(); populateFilters(); renderTable(); renderWeekly();
-  $("#subtitle").textContent=dataset.items.length+" jobs · "+clients.length+" clients · one production view";
 }
 function navigate(view) {
   activeView=view;
@@ -173,7 +172,8 @@ async function main() {
     $("#today-label").textContent=new Date(dataset.today+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}).toUpperCase();
     renderAll();
   } catch(error) {
-    $(".page-wrap").innerHTML='<div class="load-error"><h2>Workspace data could not load.</h2><p>Run this project through a local server (for example, python3 -m http.server 8000) so the JSON files can be fetched.</p><code>'+escapeHtml(error.message)+'</code></div>';
+    console.error("Workspace initialisation failed:", error);
+    $(".page-wrap").innerHTML='<div class="load-error"><h2>Workspace could not start.</h2><p>Check that the data files are available and refresh the page. If you opened the HTML file directly, run the project through a local server.</p><code>'+escapeHtml(error.message)+'</code></div>';
   }
   try { setTheme(localStorage.getItem("fieldnotes-theme")||"dark"); } catch { setTheme("dark"); }
   $$(".nav-item,[data-view]").forEach((element)=>element.addEventListener("click",(event)=>{event.preventDefault();navigate(element.dataset.view);}));
@@ -189,6 +189,14 @@ async function main() {
   });
   $("#open-auth").addEventListener("click",()=>$("#auth-overlay").classList.remove("hidden"));
   $("#profile-button").addEventListener("click",()=>$("#auth-overlay").classList.remove("hidden"));
+  const handoffInput=$("#handoff-input");
+  const handoffStatus=$("#handoff-status");
+  try { handoffInput.value=localStorage.getItem("fieldnotes-tomorrow-note")||""; } catch {}
+  $("#save-handoff").addEventListener("click",()=>{
+    const note=handoffInput.value.trim();
+    try { localStorage.setItem("fieldnotes-tomorrow-note",note); handoffStatus.textContent=note?"Saved for your next check-in.":"Note cleared."; }
+    catch { handoffStatus.textContent="Could not save in this browser."; }
+  });
   $("#close-auth").addEventListener("click",()=>$("#auth-overlay").classList.add("hidden"));
   $("#auth-overlay").addEventListener("click",(event)=>{if(event.target.id==="auth-overlay")$("#auth-overlay").classList.add("hidden");});
   $$(".auth-tab").forEach((tab)=>tab.addEventListener("click",()=>setAuthMode(tab.dataset.auth)));
