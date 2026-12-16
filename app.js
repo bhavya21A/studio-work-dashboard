@@ -186,7 +186,7 @@ async function main() {
   $$(".nav-item,[data-view]").forEach((element)=>element.addEventListener("click",(event)=>{event.preventDefault();navigate(element.dataset.view);}));
   $("#theme-toggle").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
   $("#mobile-menu").addEventListener("click",()=>$("#sidebar").classList.toggle("mobile-open"));
-  $("#sidebar-toggle").addEventListener("click",()=>{document.body.classList.toggle("sidebar-collapsed");const collapsed=document.body.classList.contains("sidebar-collapsed");$("#sidebar-toggle").textContent=collapsed?"⇥":"⇤";$("#sidebar-toggle").setAttribute("aria-label",collapsed?"Expand sidebar":"Collapse sidebar");});
+  $("#sidebar-toggle").addEventListener("click",()=>{document.body.classList.toggle("sidebar-collapsed");const collapsed=document.body.classList.contains("sidebar-collapsed");$("#sidebar-toggle").textContent="☰";$("#sidebar-toggle").setAttribute("aria-label",collapsed?"Expand sidebar":"Collapse sidebar");});
   $("[data-metric-filter]").forEach((card)=>card.addEventListener("click",()=>openMetricFilter(card.dataset.metricFilter)));
   ["search-input","client-filter","type-filter","status-filter","priority-filter"].forEach((id)=>$("#"+id).addEventListener(id==="search-input"?"input":"change",renderTable));
   $("#clear-filters").addEventListener("click",clearFilters); $("#empty-reset").addEventListener("click",clearFilters);
