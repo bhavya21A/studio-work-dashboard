@@ -307,3 +307,31 @@ body{font-size:13px;line-height:1.55}
   .sidebar-collapsed .sidebar{width:255px}
   .sidebar-collapsed .main-content{margin-left:0}
 }
+
+
+/* Keep the collapse control inside the sidebar, beside the wordmark. */
+.sidebar{position:fixed}
+.sidebar-toggle{
+  position:absolute;
+  top:20px;
+  right:14px;
+  z-index:2;
+  width:30px;
+  height:30px;
+  margin:0;
+  display:grid;
+  place-items:center;
+  font-size:17px;
+  line-height:1;
+  border:1px solid var(--line);
+  background:var(--panel-2);
+  color:var(--text);
+}
+.sidebar-toggle:hover{background:var(--panel-3)}
+.sidebar-collapsed .sidebar-toggle{
+  right:22px;
+  transform:none;
+}
+@media(max-width:850px){
+  .sidebar-toggle{display:none}
+}
