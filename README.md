@@ -1,58 +1,49 @@
-# Frontend assignment: "What do I do first?"
+# Fieldnotes — Production workspace
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+A redesign of the production studio's **All work** screen. The goal is to make the team's most important 10 AM questions answerable in seconds, without losing the detail behind 50 jobs across five clients.
 
-![The starting screen](docs/starting-screen.png)
+## The three core questions
 
-All names, clients and brands in this repo are made up.
+1. **What needs attention right now?** A compact overview separates urgent priority, overdue deadlines and blocked work. The attention count is a de-duplicated count of jobs across those groups.
+2. **What should the team do next?** A ranked queue combines priority, due-date proximity, overdue status and blockers. Each status has a suggested next action: Start, Finish, Follow up or Unblock.
+3. **How is work progressing across clients and work types?** Client completion percentages and discipline breakdowns sit alongside working filters for client, type, status, priority and search.
 
-## Your task
+The weekly pulse is a supporting experience: a current-state recap and a deadline outlook. It does not replace the daily workflow.
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+## What changed and why
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+- **Moved attention signals to the top.** Urgent, overdue, blocked and completed work are visible before the full job list.
+- **Grouped work into a ranked action queue.** The original flat table gave every job equal weight. The queue makes the next useful action easier to spot while retaining owner, client, status and due-date context.
+- **Added client progress.** Each client has a completed/total count, completion percentage, remaining jobs and overdue count. Selecting a client filters the full work list.
+- **Added work-type breakdowns.** The categories come directly from the supplied JSON; they are not invented or hard-coded.
+- **Kept the complete All work table.** Search and filters operate on the real dataset, so the summary never becomes a disconnected mockup.
+- **Added a compact check-in snapshot and weekly pulse.** The supplied data is a point-in-time task snapshot, not an activity log. The interface explicitly avoids claiming tasks changed since a previous check-in. A true change feed would need historical events or timestamps.
+- **Added a weekly outlook.** Upcoming active deadlines are ordered by due date using the dataset's authoritative date.
+- **Added light/dark themes and responsive layouts.** Theme preference is stored locally in the browser.
+- **Added login/signup presentation.** This is a UI preview only; no user accounts, password storage or authentication backend is connected.
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
+## Data and calculations
 
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
+- Source of truth: `data/work-items.json` and `data/people-and-clients.json`.
+- The dataset's `today` value (`2026-11-20`) is used for overdue and upcoming calculations.
+- A job is overdue when it is not done and its due date is earlier than `today`.
+- Completion percentage is `done jobs / total jobs` for each client or work type.
+- The priority queue treats priority, deadline proximity, overdue status and blocked status as separate signals.
+- The overloaded and empty states can be previewed with URL parameters:
+  - `?state=empty`
+  - `?state=overloaded` (five copies of the supplied dataset)
+  - No parameter = normal state
 
-**Time:** about 5 hours in total. Take up to 5 days.
+## Run locally
 
-**AI tools are allowed.** Add a short note on how you used them.
-
-## Run it
-
-No install needed. From this folder:
+No build step or package installation is required. Serve the repository over HTTP so the browser can fetch the JSON files:
 
 ```bash
 python3 -m http.server 8000
-# or: npx serve .
 ```
 
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
+Then open http://localhost:8000. Do not open `index.html` directly via `file://`.
 
-## The data
+## Tools and AI disclosure
 
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
-- `data/people-and-clients.json`: who the initials belong to, and each client's brands.
-
-You may add fields if your design needs them; say which and why.
-
-## How to submit
-
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
-
-## What we look at
-
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
+Built with HTML, CSS and vanilla JavaScript. Google Fonts are used for typography. No UI framework or chart dependency is required. AI assistance was used for brainstorming, implementation support and code review; the supplied data and assignment requirements remain the source of truth. All summary values are calculated from the JSON at runtime.
