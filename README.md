@@ -19,7 +19,8 @@ The weekly pulse is a supporting experience: a current-state recap and a deadlin
 - **Kept the complete All work table.** Search and filters operate on the real dataset, so the summary never becomes a disconnected mockup.
 - **Added a compact check-in snapshot and weekly pulse.** The supplied data is a point-in-time task snapshot, not an activity log. The interface explicitly avoids claiming tasks changed since a previous check-in. A true change feed would need historical events or timestamps.
 - **Added a weekly outlook.** Upcoming active deadlines are ordered by due date using the dataset's authoritative date.
-- **Added light/dark themes and responsive layouts.** Theme preference is stored locally in the browser.
+- **Added light/dark themes and responsive layouts.** Theme preference is stored locally in the browser; both themes share the same layout geometry.
+- **Added a small “For tomorrow” handoff note.** A short note can be typed or dictated with the user’s preferred voice-input tool and is saved locally in that browser. This is a lightweight handoff aid, not a task-management replacement.
 - **Added login/signup presentation.** This is a UI preview only; no user accounts, password storage or authentication backend is connected.
 
 ## Data and calculations
