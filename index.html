@@ -28,9 +28,8 @@
         <p class="nav-caption">Clients</p>
         <div id="client-links" class="client-nav"></div>
       </nav>
-      <section class="handoff-note" aria-label="Note for tomorrow"><div class="handoff-top"><b>For tomorrow</b><span>STICKY NOTE ✳</span></div><textarea id="handoff-input" rows="3" maxlength="500" placeholder="Leave your next-shift self a note…"></textarea><div class="handoff-bottom"><small>Type or dictate with Wispr Flow.</small><button type="button" class="handoff-save" id="save-handoff">Save note ↗</button></div><small class="handoff-status" id="handoff-status" aria-live="polite"></small></section>
       <div class="sidebar-bottom">
-        <div class="sidebar-note"><span class="note-spark">↗</span><p><b>Production overview</b><small>5 clients · 50 jobs · 1 shared view</small></p></div>
+        
         <button class="profile-button" id="profile-button"><span class="profile-avatar">BS</span><span><b>Studio member</b><small>Workspace preview</small></span><span class="profile-more">···</span></button>
       </div>
     </aside>
@@ -38,7 +37,7 @@
     <main class="main-content">
       <header class="topbar">
         <button class="mobile-menu icon-button" id="mobile-menu" aria-label="Open navigation">☰</button>
-        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><b id="breadcrumb-current">Overview</b></div>
+        <button class="icon-button sidebar-toggle" id="sidebar-toggle" aria-label="Collapse sidebar" title="Collapse sidebar">⇤</button><div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><b id="breadcrumb-current">Overview</b></div>
         <div class="top-actions">
           <span class="today-label" id="today-label">FRI, NOV 20</span>
           <button class="icon-button theme-toggle" id="theme-toggle" aria-label="Toggle light and dark theme"><span id="theme-icon">☼</span></button>
@@ -53,16 +52,18 @@
         </div>
 
         <section class="metric-grid" aria-label="Production summary">
-          <article class="metric-card metric-primary"><div class="metric-top"><span>Needs attention</span><span class="metric-symbol">↗</span></div><div class="metric-value" id="metric-attention">—</div><div class="metric-foot"><span class="metric-alert" id="metric-attention-detail">Urgent, overdue & blocked</span><span class="metric-index">01</span></div><div class="metric-accent"></div></article>
-          <article class="metric-card"><div class="metric-top"><span>Urgent jobs</span><span class="metric-symbol">!</span></div><div class="metric-value" id="metric-urgent">—</div><div class="metric-foot"><span>Active priority: urgent</span><span class="metric-index">02</span></div></article>
-          <article class="metric-card"><div class="metric-top"><span>Overdue</span><span class="metric-symbol">◷</span></div><div class="metric-value" id="metric-overdue">—</div><div class="metric-foot"><span>Past their due date</span><span class="metric-index">03</span></div></article>
-          <article class="metric-card"><div class="metric-top"><span>Completed</span><span class="metric-symbol">✓</span></div><div class="metric-value" id="metric-done">—</div><div class="metric-foot"><span id="metric-done-detail">Across all clients</span><span class="metric-index">04</span></div></article>
+          <button type="button" class="metric-card metric-primary" data-metric-filter="attention" aria-label="Open jobs needing attention"><div class="metric-top"><span>Needs attention</span><span class="metric-symbol">↗</span></div><div class="metric-value" id="metric-attention">—</div><div class="metric-foot"><span class="metric-alert" id="metric-attention-detail">Urgent, overdue & blocked</span><span class="metric-index">01</span></div><div class="metric-accent"></div></button>
+          <button type="button" class="metric-card" data-metric-filter="urgent" aria-label="Open urgent jobs"><div class="metric-top"><span>Urgent jobs</span><span class="metric-symbol">!</span></div><div class="metric-value" id="metric-urgent">—</div><div class="metric-foot"><span>Active priority: urgent</span><span class="metric-index">02</span></div></button>
+          <button type="button" class="metric-card" data-metric-filter="overdue" aria-label="Open overdue jobs"><div class="metric-top"><span>Overdue</span><span class="metric-symbol">◷</span></div><div class="metric-value" id="metric-overdue">—</div><div class="metric-foot"><span>Past their due date</span><span class="metric-index">03</span></div></button>
+          <button type="button" class="metric-card" data-metric-filter="completed" aria-label="Open completed jobs"><div class="metric-top"><span>Completed</span><span class="metric-symbol">✓</span></div><div class="metric-value" id="metric-done">—</div><div class="metric-foot"><span id="metric-done-detail">Across all clients</span><span class="metric-index">04</span></div></button>
         </section>
 
         <section class="checkin-panel">
           <div class="checkin-heading"><div><p class="eyebrow">CURRENT WORKLOAD</p><h2>Studio snapshot<span class="heading-period">.</span></h2></div><span class="snapshot-tag">AS OF 20 NOV 2026</span></div>
           <div class="checkin-content"><div class="checkin-message"><span class="checkin-icon">✳</span><div><b>Here’s where the studio stands.</b><p id="checkin-copy">The supplied brief contains a current task snapshot, not a timestamped activity log. This summary highlights the live workload without inventing changes.</p></div></div><div class="checkin-stats"><div><b id="checkin-review">—</b><span>Awaiting client review</span></div><div><b id="checkin-blocked">—</b><span>Currently blocked</span></div><div><b id="checkin-active">—</b><span>Still in motion</span></div></div></div>
         </section>
+
+        <section class="handoff-workspace" aria-label="Shift handoff"><section class="handoff-note" aria-label="Note for tomorrow"><div class="handoff-top"><b>For tomorrow</b><span>STICKY NOTE ✳</span></div><textarea id="handoff-input" rows="3" maxlength="500" placeholder="Leave your next-shift self a note…"></textarea><div class="handoff-bottom"><small>Type or dictate with Wispr Flow.</small><button type="button" class="handoff-save" id="save-handoff">Save note ↗</button></div><small class="handoff-status" id="handoff-status" aria-live="polite"></small></section></section>
 
         <div class="section-heading"><div><p class="eyebrow">THE NEXT RIGHT THING</p><h2>Priority queue</h2></div><button class="text-link" data-view="all-work">View all work <span>↗</span></button></div>
         <section class="workbench-grid">
@@ -90,7 +91,7 @@
       </section>
 
       <section class="page-wrap secondary-page hidden" id="all-work-page">
-        <div class="page-intro compact-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span> THE FULL PICTURE</p><h1>All work<span class="heading-period">.</span></h1><p class="intro-copy" id="all-work-subtitle">Every job, with the context that matters.</p></div></div>
+        <div class="page-intro compact-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span> THE FULL PICTURE</p><h1 id="all-work-title">All work</h1><p class="intro-copy" id="all-work-subtitle">Every job, with the context that matters.</p></div></div>
         <div class="filter-bar"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search jobs, clients, brands…"></label><select id="client-filter" aria-label="Filter by client"><option value="">All clients</option></select><select id="type-filter" aria-label="Filter by work type"><option value="">All work types</option></select><select id="status-filter" aria-label="Filter by status"><option value="">All statuses</option><option value="todo">To do</option><option value="in_progress">In progress</option><option value="client_review">Client review</option><option value="blocked">Blocked</option><option value="done">Done</option></select><select id="priority-filter" aria-label="Filter by priority"><option value="">All priorities</option><option value="urgent">Urgent</option><option value="high">High</option><option value="normal">Normal</option><option value="low">Low</option></select></div>
         <div class="table-meta"><span id="results-count">50 jobs</span><button id="clear-filters" class="text-link">Clear filters ×</button></div>
         <div class="table-wrap"><table class="work-table"><thead><tr><th>JOB / BRAND</th><th>CLIENT</th><th>TYPE</th><th>STATUS</th><th>PRIORITY</th><th>OWNER</th><th>DUE DATE</th><th></th></tr></thead><tbody id="work-rows"></tbody></table><div id="empty-state" class="empty-state hidden"><span>✳</span><h3>Nothing in this frame.</h3><p>Try adjusting your filters or search terms.</p><button class="button-secondary" id="empty-reset">Clear all filters</button></div></div>
