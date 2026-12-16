@@ -131,3 +131,76 @@ body{font-size:13px;line-height:1.55}
   .action-chip{grid-column:2;margin-top:0}
   .client-card{border-bottom:1px solid var(--line)}
 }
+
+/* Revised studio palette and working layout */
+:root{
+  --bg:#211d1c;--panel:#292422;--panel-2:#302a27;--panel-3:#39312d;
+  --line:#514640;--text:#f4eee5;--muted:#b7a99c;--faint:#89796e;
+  --accent:#e78b68;--accent-ink:#251915;--red:#ef826f;--amber:#e5b66e;--green:#a7bd88;--blue:#9eb7cf;
+  --sidebar-bg:#292422;
+}
+:root[data-theme="light"]{
+  color-scheme:light;--bg:#f5f2e9;--panel:#fffdf7;--panel-2:#f0ede3;--panel-3:#e8e3d7;
+  --line:#292722;--text:#24221e;--muted:#5f5b52;--faint:#827d72;
+  --accent:#bd4f32;--accent-ink:#fffaf4;--red:#a43f30;--amber:#8b5b1f;--green:#476c38;--blue:#456b8d;
+  --sidebar-bg:#ebe7dc;
+}
+.metric-card{font-family:inherit;cursor:pointer;text-align:left;color:var(--text);width:100%;display:block}
+.metric-card:hover{background:var(--panel-2)}
+.metric-primary:hover{background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+:root[data-theme="light"] .metric-grid{border-top:2px solid #24221e;border-bottom:2px solid #24221e}
+:root[data-theme="light"] .metric-card{border-right:1px solid #24221e}
+:root[data-theme="light"] .metric-card:last-child{border-right:0}
+:root[data-theme="light"] .checkin-panel{border-top:2px solid #24221e;border-bottom:2px solid #24221e}
+:root[data-theme="light"] .queue-panel,
+:root[data-theme="light"] .outlook-panel,
+:root[data-theme="light"] .type-list,
+:root[data-theme="light"] .table-wrap,
+:root[data-theme="light"] .filter-bar{border-color:#24221e}
+:root[data-theme="light"] .panel-topline,
+:root[data-theme="light"] .queue-item,
+:root[data-theme="light"] .upcoming-item,
+:root[data-theme="light"] .client-grid,
+:root[data-theme="light"] .type-row,
+:root[data-theme="light"] .work-table th,
+:root[data-theme="light"] .work-table td{border-color:#b9b4a8}
+:root[data-theme="light"] .client-card{border-color:#b9b4a8}
+:root[data-theme="light"] .work-table tbody tr:hover{background:#eeeade}
+:root[data-theme="light"] .handoff-workspace{border-color:#24221e}
+.sidebar-toggle{margin-right:13px;flex:0 0 auto}
+.sidebar-collapsed .sidebar{width:76px;padding-left:12px;padding-right:12px}
+.sidebar-collapsed .main-content{margin-left:76px}
+.sidebar-collapsed .brand{justify-content:center;padding-left:0;padding-right:0}
+.sidebar-collapsed .brand>span:last-child,
+.sidebar-collapsed .workspace-switch>span:not(.workspace-avatar),
+.sidebar-collapsed .nav-caption,
+.sidebar-collapsed .nav-item:not(.active)::after,
+.sidebar-collapsed .nav-item{font-size:0}
+.sidebar-collapsed .workspace-switch{justify-content:center;padding:8px 0}
+.sidebar-collapsed .nav-item{justify-content:center;padding:0}
+.sidebar-collapsed .nav-icon{font-size:17px;width:auto}
+.sidebar-collapsed .nav-count,.sidebar-collapsed .nav-new,
+.sidebar-collapsed .client-nav,.sidebar-collapsed .sidebar-rule,
+.sidebar-collapsed .sidebar-bottom{display:none}
+.sidebar-collapsed .nav-item.active{font-size:0}
+.sidebar-collapsed .nav-item.active .nav-icon{font-size:17px}
+.handoff-workspace{margin-top:20px;padding:14px 16px;border:1px solid var(--line);background:var(--panel);display:grid;grid-template-columns:minmax(180px,.55fr) minmax(280px,1.45fr);gap:15px;align-items:center}
+.handoff-workspace .handoff-note{margin:0;padding:0;border:0;background:transparent;display:contents}
+.handoff-workspace .handoff-top{display:block;margin:0}
+.handoff-workspace .handoff-top b{display:block;font:400 20px var(--serif);font-size:20px}
+.handoff-workspace .handoff-top span{display:block;margin-top:4px;font-size:8px}
+.handoff-workspace textarea{min-height:56px;background:var(--bg)}
+.handoff-workspace .handoff-bottom{grid-column:2;grid-row:2;margin-top:-8px}
+.handoff-workspace .handoff-status{grid-column:2}
+#all-work-title{font:400 clamp(42px,4.4vw,62px)/1.05 var(--serif);letter-spacing:-1.9px;margin:0}
+@media(max-width:850px){
+  .sidebar-collapsed .sidebar{width:255px}
+  .sidebar-collapsed .main-content{margin-left:0}
+  .sidebar-toggle{display:none}
+  .handoff-workspace{grid-template-columns:1fr}
+  .handoff-workspace .handoff-bottom,.handoff-workspace .handoff-status{grid-column:1}
+}
+@media(max-width:560px){
+  .handoff-workspace{padding:12px}
+  .handoff-workspace .handoff-bottom{margin-top:0}
+}
