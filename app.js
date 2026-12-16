@@ -81,6 +81,7 @@ function clientStats(name) {
   return {items,done,remaining:items.length-done,percent:items.length?Math.round(done/items.length*100):0,overdue:items.filter(isOverdue).length,blocked:items.filter((item)=>item.status==="blocked").length};
 }
 function renderClients() {
+  $("#client-links").innerHTML = clients.map((client)=>'<a class="nav-item" href="#all-work" data-client="'+escapeHtml(client.name)+'">'+escapeHtml(client.name)+'</a>').join("");
   $("#client-grid").innerHTML = clients.map((client,index)=>{
     const s=clientStats(client.name);
     return '<button class="client-card" data-client="'+escapeHtml(client.name)+'"><div class="client-card-top"><span class="client-index">0'+(index+1)+'</span><span class="client-open">↗</span></div><h3>'+escapeHtml(client.name)+'</h3><p>'+escapeHtml(client.brands.join(" · "))+'</p><div class="client-progress-label"><b>'+s.percent+'%</b><span>'+s.done+' / '+s.items.length+' completed</span></div><div class="progress-track"><span style="width:'+s.percent+'%"></span></div><div class="client-card-foot"><span>'+s.remaining+' remaining</span><span class="'+(s.overdue?"text-danger":"")+'">'+s.overdue+' overdue</span></div></button>';
