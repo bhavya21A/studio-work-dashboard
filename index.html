@@ -3,56 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>All work · Workspace</title>
+  <meta name="theme-color" content="#171916">
+  <meta name="description" content="A focused production workspace for creative teams.">
+  <title>Fieldnotes — Production workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand">Workspace</div>
-    <nav>
-      <p class="nav-label">Production</p>
-      <a class="nav-link is-active" href="#">All work</a>
-      <a class="nav-link" href="#">Shoots</a>
-      <a class="nav-link" href="#">Post</a>
-      <a class="nav-link" href="#">Deliveries</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Fieldnotes home"><span class="brand-mark">f.</span><span>fieldnotes<span class="brand-dot">/</span></span></a>
+      <div class="workspace-switch"><span class="workspace-avatar">S</span><span><b>Studio workspace</b><small>Production team</small></span><span class="chevron">⌄</span></div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <p class="nav-caption">Workspace</p>
+        <a class="nav-item active" href="#overview" data-view="overview"><span class="nav-icon">◫</span> Overview <span class="nav-count">50</span></a>
+        <a class="nav-item" href="#all-work" data-view="all-work"><span class="nav-icon">▤</span> All work</a>
+        <a class="nav-item" href="#clients" data-view="clients"><span class="nav-icon">◉</span> Clients</a>
+        <a class="nav-item" href="#work-types" data-view="work-types"><span class="nav-icon">▦</span> Work types</a>
+        <p class="nav-caption nav-caption-spaced">Your studio</p>
+        <a class="nav-item" href="#weekly" data-view="weekly"><span class="nav-icon">↗</span> Weekly pulse <span class="nav-new">NEW</span></a>
+        <div class="sidebar-rule"></div>
+        <p class="nav-caption">Clients</p>
+        <div id="client-links" class="client-nav"></div>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="note-spark">✳</span><p><b>Make room for good work.</b><small>A little clarity goes a long way.</small></p></div>
+        <button class="profile-button" id="profile-button"><span class="profile-avatar">BS</span><span><b>Studio member</b><small>Workspace preview</small></span><span class="profile-more">···</span></button>
+      </div>
+    </aside>
 
-      <p class="nav-label">Clients</p>
-      <div id="client-links"></div>
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><b id="breadcrumb-current">Overview</b></div>
+        <div class="top-actions">
+          <span class="today-label" id="today-label">FRI, NOV 20</span>
+          <button class="icon-button theme-toggle" id="theme-toggle" aria-label="Toggle light and dark theme"><span id="theme-icon">☼</span></button>
+          <button class="avatar-button" id="open-auth" aria-label="Sign in">BS</button>
+        </div>
+      </header>
 
-      <p class="nav-label">Internal</p>
-      <a class="nav-link" href="#">Admin</a>
-      <a class="nav-link" href="#">Hiring</a>
-    </nav>
-  </aside>
+      <section class="page-wrap" id="overview">
+        <div class="page-intro">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> THE PRODUCTION DESK <span class="eyebrow-date">/ 01</span></p><h1>Good morning<span class="heading-period">.</span></h1><p class="intro-copy">A clear view of what’s moving, what’s stuck, and what needs you.</p></div>
+          <div class="intro-aside"><span class="live-dot"></span><span>WORKSPACE SNAPSHOT</span><b>20 NOV 2026</b></div>
+        </div>
 
-  <main class="main">
-    <header class="page-head">
-      <p class="eyebrow">Production</p>
-      <h1>All work</h1>
-      <p class="subtitle" id="subtitle"></p>
-    </header>
+        <section class="metric-grid" aria-label="Production summary">
+          <article class="metric-card metric-primary"><div class="metric-top"><span>Needs attention</span><span class="metric-symbol">↗</span></div><div class="metric-value" id="metric-attention">—</div><div class="metric-foot"><span class="metric-alert" id="metric-attention-detail">Urgent, overdue & blocked</span><span class="metric-index">01</span></div><div class="metric-accent"></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Urgent jobs</span><span class="metric-symbol">!</span></div><div class="metric-value" id="metric-urgent">—</div><div class="metric-foot"><span>Active priority: urgent</span><span class="metric-index">02</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Overdue</span><span class="metric-symbol">◷</span></div><div class="metric-value" id="metric-overdue">—</div><div class="metric-foot"><span>Past their due date</span><span class="metric-index">03</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Completed</span><span class="metric-symbol">✓</span></div><div class="metric-value" id="metric-done">—</div><div class="metric-foot"><span id="metric-done-detail">Across all clients</span><span class="metric-index">04</span></div></article>
+        </section>
 
-    <table class="work-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </main>
+        <section class="checkin-panel">
+          <div class="checkin-heading"><div><p class="eyebrow">A QUICK CATCH-UP</p><h2>Since your last check-in<span class="heading-period">.</span></h2></div><span class="snapshot-tag">CURRENT DATA SNAPSHOT</span></div>
+          <div class="checkin-content"><div class="checkin-message"><span class="checkin-icon">✳</span><div><b>Here’s where the studio stands.</b><p id="checkin-copy">The supplied brief contains a current task snapshot, not a timestamped activity log. This summary highlights the live workload without inventing changes.</p></div></div><div class="checkin-stats"><div><b id="checkin-review">—</b><span>Awaiting client review</span></div><div><b id="checkin-blocked">—</b><span>Currently blocked</span></div><div><b id="checkin-active">—</b><span>Still in motion</span></div></div></div>
+        </section>
 
+        <div class="section-heading"><div><p class="eyebrow">THE NEXT RIGHT THING</p><h2>Priority queue</h2></div><button class="text-link" data-view="all-work">View all work <span>↗</span></button></div>
+        <section class="workbench-grid">
+          <div class="queue-panel">
+            <div class="panel-topline"><span>RANKED BY PRIORITY & DEADLINE</span><span id="queue-count">— JOBS</span></div>
+            <div id="priority-queue" class="priority-queue"></div>
+          </div>
+          <aside class="outlook-panel">
+            <div class="outlook-head"><div><p class="eyebrow">LOOKING AHEAD</p><h3>Next up</h3></div><span class="outlook-arrow">↗</span></div>
+            <p class="outlook-subtitle">Upcoming deadlines from the current production list.</p>
+            <div id="upcoming-list" class="upcoming-list"></div>
+            <button class="outlook-link" data-view="weekly">See weekly outlook <span>→</span></button>
+          </aside>
+        </section>
+
+        <section class="client-section" id="clients">
+          <div class="section-heading"><div><p class="eyebrow">THE BIGGER PICTURE</p><h2>Across your clients</h2><p class="section-description">Progress at a glance. Select a client to see their work.</p></div><button class="text-link" data-view="clients">All clients <span>↗</span></button></div>
+          <div id="client-grid" class="client-grid"></div>
+        </section>
+
+        <section class="types-section" id="work-types">
+          <div class="section-heading"><div><p class="eyebrow">THE CRAFT</p><h2>Work by discipline</h2><p class="section-description">A view of the different kinds of work moving through the studio.</p></div><button class="text-link" data-view="work-types">Explore work types <span>↗</span></button></div>
+          <div id="type-list" class="type-list"></div>
+        </section>
+      </section>
+
+      <section class="page-wrap secondary-page hidden" id="all-work-page">
+        <div class="page-intro compact-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span> THE FULL PICTURE</p><h1>All work<span class="heading-period">.</span></h1><p class="intro-copy" id="all-work-subtitle">Every job, with the context that matters.</p></div></div>
+        <div class="filter-bar"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search jobs, clients, brands…"></label><select id="client-filter" aria-label="Filter by client"><option value="">All clients</option></select><select id="type-filter" aria-label="Filter by work type"><option value="">All work types</option></select><select id="status-filter" aria-label="Filter by status"><option value="">All statuses</option><option value="todo">To do</option><option value="in_progress">In progress</option><option value="client_review">Client review</option><option value="blocked">Blocked</option><option value="done">Done</option></select><select id="priority-filter" aria-label="Filter by priority"><option value="">All priorities</option><option value="urgent">Urgent</option><option value="high">High</option><option value="normal">Normal</option><option value="low">Low</option></select></div>
+        <div class="table-meta"><span id="results-count">50 jobs</span><button id="clear-filters" class="text-link">Clear filters ×</button></div>
+        <div class="table-wrap"><table class="work-table"><thead><tr><th>JOB / BRAND</th><th>CLIENT</th><th>TYPE</th><th>STATUS</th><th>PRIORITY</th><th>OWNER</th><th>DUE DATE</th><th></th></tr></thead><tbody id="work-rows"></tbody></table><div id="empty-state" class="empty-state hidden"><span>✳</span><h3>Nothing in this frame.</h3><p>Try adjusting your filters or search terms.</p><button class="button-secondary" id="empty-reset">Clear all filters</button></div></div>
+      </section>
+
+      <section class="page-wrap secondary-page hidden" id="clients-page"><div class="page-intro compact-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span> RELATIONSHIPS & DELIVERY</p><h1>Client progress<span class="heading-period">.</span></h1><p class="intro-copy">A clearer picture of every partnership.</p></div></div><div id="clients-detail" class="clients-detail"></div></section>
+      <section class="page-wrap secondary-page hidden" id="work-types-page"><div class="page-intro compact-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span> PRODUCTION MIX</p><h1>Work by discipline<span class="heading-period">.</span></h1><p class="intro-copy">What the studio is making, shaping and delivering.</p></div></div><div id="types-detail" class="types-detail"></div></section>
+      <section class="page-wrap secondary-page hidden" id="weekly-page"><div class="page-intro compact-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span> THE WEEK IN VIEW</p><h1>Weekly pulse<span class="heading-period">.</span></h1><p class="intro-copy">A useful snapshot of this week's workload, plus what's coming next.</p></div></div><div class="weekly-grid"><div class="weekly-card"><p class="eyebrow">WEEKLY RECAP</p><h2>Where things stand</h2><p class="weekly-note">This dataset is a point-in-time snapshot, not an event history. These are current-state signals, not claims about what changed this week.</p><div id="weekly-recap" class="weekly-recap"></div></div><div class="weekly-card"><p class="eyebrow">WEEKLY OUTLOOK</p><h2>Coming down the line</h2><p class="weekly-note">Upcoming work ordered by due date. Use it to spot deadline clusters early.</p><div id="weekly-outlook" class="weekly-outlook"></div></div></div></section>
+      <footer class="page-footer"><span>FIELDNOTES <span class="footer-dot">✳</span> PRODUCTION WORKSPACE</span><span>BUILT FOR THE WORK BEHIND THE WORK.</span></footer>
+    </main>
+  </div>
+
+  <div class="auth-overlay hidden" id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="auth-modal"><button class="modal-close" id="close-auth" aria-label="Close">×</button><div class="auth-brand"><span class="brand-mark">f.</span> fieldnotes</div><p class="eyebrow">YOUR STUDIO, IN FOCUS</p><h2 id="auth-title">Welcome back<span class="heading-period">.</span></h2><p class="auth-copy">Sign in to your production workspace.</p><div class="auth-tabs"><button class="auth-tab active" data-auth="login">Log in</button><button class="auth-tab" data-auth="signup">Create account</button></div><form id="auth-form"><label class="form-label">Work email<input type="email" id="auth-email" placeholder="you@studio.com" required></label><label class="form-label">Password<input type="password" id="auth-password" placeholder="At least 8 characters" minlength="8" required></label><button class="button-primary auth-submit" type="submit" id="auth-submit">Continue to workspace <span>→</span></button></form><p class="auth-disclaimer">Preview interface only. Authentication is not connected to a user database.</p><p class="auth-feedback" id="auth-feedback" aria-live="polite"></p></div>
+  </div>
   <script type="module" src="app.js"></script>
 </body>
 </html>
