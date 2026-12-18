@@ -152,7 +152,10 @@ function renderTable() {
   $("#pagination-range").textContent = filtered.length ? "Showing " + (startIndex + 1) + "–" + Math.min(startIndex + pageSize, filtered.length) + " of " + filtered.length + " jobs" : "No jobs to show";
   $("#page-size").value = String(pageSize);
   const pagination = $("#pagination-controls");
-  pagination.innerHTML = pageCount > 1 ? '<button type="button" class="pagination-button" data-page="prev" '+(currentPage===1?"disabled":"")+' aria-label="Previous page">← Previous</button><div class="pagination-pages">'+Array.from({length:pageCount},(_,index)=>index+1).map((page)=>'<button type="button" class="pagination-button pagination-number '+(page===currentPage?"active":"")+'" data-page="'+page+'" aria-label="Page '+page+'" '+(page===currentPage?'aria-current="page"':"")+' >'+page+'</button>').join("")+'</div><button type="button" class="pagination-button" data-page="next" '+(currentPage===pageCount?"disabled":"")+' aria-label="Next page">Next →</button>' : "";
+  const pageWindowStart = Math.max(1, Math.min(currentPage - 2, pageCount - 4));
+  const visiblePages = Array.from({length:Math.min(5,pageCount)},(_,index)=>pageWindowStart+index);
+  const pageButton = (page) => '<button type="button" class="pagination-button pagination-number '+(page===currentPage?"active":"")+'" data-page="'+page+'" aria-label="Page '+page+'" '+(page===currentPage?'aria-current="page"':"")+' >'+page+'</button>';
+  pagination.innerHTML = pageCount > 1 ? '<button type="button" class="pagination-button" data-page="prev" '+(currentPage===1?"disabled":"")+' aria-label="Previous page">← Previous</button><div class="pagination-pages">'+(pageWindowStart>1?pageButton(1)+'<span class="pagination-ellipsis">…</span>':"")+visiblePages.map(pageButton).join("")+(pageWindowStart+visiblePages.length-1<pageCount?'<span class="pagination-ellipsis">…</span>'+pageButton(pageCount):"")+'</div><button type="button" class="pagination-button" data-page="next" '+(currentPage===pageCount?"disabled":"")+' aria-label="Next page">Next →</button>' : "";
   pagination.classList.toggle("hidden", pageCount <= 1);
   $("#empty-state").classList.toggle("hidden", filtered.length !== 0);
   $(".table-wrap").classList.toggle("has-empty", filtered.length === 0);
