@@ -76,7 +76,7 @@ function clientStats(name) {
   return {items,done,remaining:items.length-done,percent:items.length?Math.round(done/items.length*100):0,overdue:items.filter(isOverdue).length,blocked:items.filter((item)=>item.status==="blocked").length};
 }
 function renderClients() {
-  $("#client-links").innerHTML = clients.map((client)=>'<a class="nav-item" href="#all-work" data-client="'+escapeHtml(client.name)+'" title="'+escapeHtml(client.name)+'" aria-label="'+escapeHtml(client.name)+'"><span class="nav-label">'+escapeHtml(client.name)+'</span></a>').join("");
+  $("#client-links").innerHTML = clients.map((client)=>'<a class="nav-item client-nav-item" href="#all-work" data-client="'+escapeHtml(client.name)+'" title="'+escapeHtml(client.name)+'" aria-label="'+escapeHtml(client.name)+'"><span class="nav-label">'+escapeHtml(client.name)+'</span></a>').join("");
   $("#client-grid").innerHTML = clients.map((client,index)=>{
     const s=clientStats(client.name);
     return '<button class="client-card" data-client="'+escapeHtml(client.name)+'"><div class="client-card-top"><span class="client-index">0'+(index+1)+'</span><span class="client-open">↗</span></div><h3>'+escapeHtml(client.name)+'</h3><p>'+escapeHtml(client.brands.join(" · "))+'</p><div class="client-progress-label"><b>'+s.percent+'%</b><span>'+s.done+' / '+s.items.length+' completed</span></div><div class="progress-track"><span style="width:'+s.percent+'%"></span></div><div class="client-card-foot"><span>'+s.remaining+' remaining</span><span class="'+(s.overdue?"text-danger":"")+'">'+s.overdue+' overdue</span></div></button>';
@@ -125,12 +125,14 @@ function renderTable() {
 
   $("#results-count").textContent = filtered.length + " of " + dataset.items.length + " jobs";
   const titles = {attention:"Needs attention", urgent:"Urgent jobs", overdue:"Overdue jobs", completed:"Completed jobs"};
-  $("#all-work-title").textContent = titles[metricFilter] || "All work";
-  $("#all-work-subtitle").textContent = metricFilter === "attention" ? "Urgent, overdue and blocked jobs that need a decision." :
+  $("#all-work-title").textContent = client && !metricFilter ? client+" jobs" : (titles[metricFilter] || "All work");
+  $("#all-work-subtitle").textContent = client && !metricFilter ? "Showing "+filtered.length+" jobs for "+client+"." :
+    metricFilter === "attention" ? "Urgent, overdue and blocked jobs that need a decision." :
     metricFilter === "urgent" ? "Active jobs marked urgent, across all clients." :
     metricFilter === "overdue" ? "Active jobs past their due date." :
     metricFilter === "completed" ? "Jobs marked complete across all clients." :
     "Every job, with the context that matters.";
+  $(".client-nav-item").forEach((link) => link.classList.toggle("active", link.dataset.client === client));
 
   $("#work-rows").innerHTML = filtered.map((item) =>
     '<tr><td><span class="job-id">'+escapeHtml(item.id)+'</span><b class="job-title">'+escapeHtml(item.title)+'</b><small class="job-brand">'+escapeHtml(item.brand)+'</small></td><td>'+escapeHtml(item.client)+'</td><td>'+escapeHtml(item.type)+'</td><td>'+statusPill(item.status)+'</td><td>'+priorityPill(item.priority)+'</td><td><span class="owner-avatar">'+escapeHtml((item.owners||[]).join(""))+'</span><span class="owner-name">'+escapeHtml(ownerNames(item))+'</span></td><td class="'+(isOverdue(item)?"text-danger":"")+'">'+formatDate(item.due)+(isOverdue(item)?'<small class="overdue-label">OVERDUE</small>':"")+'</td><td><span class="row-arrow">↗</span></td></tr>'
@@ -248,9 +250,11 @@ async function main() {
   $("#clear-filters").addEventListener("click", clearFilters);
   $("#empty-reset").addEventListener("click", clearFilters);
   document.addEventListener("click",(event)=>{
-    const clientButton=event.target.closest("[data-client]"); const typeButton=event.target.closest("[data-type]");
-    if(clientButton) openClient(clientButton.dataset.client);
-    if(typeButton) openType(typeButton.dataset.type);
+    const target = event.target instanceof Element ? event.target : null;
+    const clientButton = target?.closest("[data-client]");
+    const typeButton = target?.closest("[data-type]");
+    if(clientButton){ event.preventDefault(); openClient(clientButton.dataset.client); }
+    if(typeButton){ event.preventDefault(); openType(typeButton.dataset.type); }
   });
   $("#open-auth").addEventListener("click",()=>$("#auth-overlay").classList.remove("hidden"));
   $("#profile-button").addEventListener("click",()=>$("#auth-overlay").classList.remove("hidden"));
