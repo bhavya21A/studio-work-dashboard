@@ -1,6 +1,6 @@
 # Fieldnotes — Production workspace
 
-A redesign of the production studio's **All work** screen. The goal is to make the team's most important 10 AM questions answerable in seconds, without losing the detail behind 50 jobs across five clients.
+A redesign of the production studio workspace, with **Overview** as the default landing dashboard and All work as the detailed task view. The goal is to make the team's most important 10 AM questions answerable in seconds, without losing the detail behind 50 jobs across five clients.
 
 ## The three core questions
 
@@ -8,7 +8,7 @@ A redesign of the production studio's **All work** screen. The goal is to make t
 2. **What should the team do next?** A ranked queue combines priority, due-date proximity, overdue status and blockers. Each status has a suggested next action: Start, Finish, Follow up or Unblock.
 3. **How is work progressing across clients and work types?** Client completion percentages and discipline breakdowns sit alongside working filters for client, type, status, priority and search.
 
-The weekly pulse is a supporting experience: a current-state recap and a deadline outlook. It does not replace the daily workflow.
+The Overview is the default landing dashboard and is organised around the three core questions. All work, Clients, Work types and Weekly pulse remain separate supporting views.
 
 ## What changed and why
 
@@ -17,16 +17,14 @@ The weekly pulse is a supporting experience: a current-state recap and a deadlin
 - **Added client progress.** Each client has a completed/total count, completion percentage, remaining jobs and overdue count. Selecting a client filters the full work list.
 - **Added work-type breakdowns.** The categories come directly from the supplied JSON; they are not invented or hard-coded.
 - **Kept the complete All work table.** Search and filters operate on the real dataset, so the summary never becomes a disconnected mockup.
-- **Added a compact check-in snapshot and weekly pulse.** The supplied data is a point-in-time task snapshot, not an activity log. The interface explicitly avoids claiming tasks changed since a previous check-in. A true change feed would need historical events or timestamps.
-- **Added a weekly outlook.** Upcoming active deadlines are ordered by due date using the dataset's authoritative date.
+- **Kept a compact deadline outlook beside the action queue.** Upcoming active deadlines are ordered by due date using the dataset's authoritative date.
 - **Added light/dark themes and responsive layouts.** Theme preference is stored locally in the browser; both themes share the same layout geometry.
-- **Added a small “For tomorrow” handoff note.** A short note can be typed or dictated with the user’s preferred voice-input tool and is saved locally in that browser. This is a lightweight handoff aid, not a task-management replacement.
 - **Added login/signup presentation.** This is a UI preview only; no user accounts, password storage or authentication backend is connected.
 
 ## Data and calculations
 
 - Source of truth: `data/work-items.json` and `data/people-and-clients.json`.
-- The dataset's `today` value (`2026-11-20`) is used for overdue and upcoming calculations.
+- The dataset's `today` value (`2026-11-20`) remains the fixed reference date for overdue and upcoming calculations. The top-bar date independently shows the visitor's local current date.
 - A job is overdue when it is not done and its due date is earlier than `today`.
 - Completion percentage is `done jobs / total jobs` for each client or work type.
 - The priority queue treats priority, deadline proximity, overdue status and blocked status as separate signals.
