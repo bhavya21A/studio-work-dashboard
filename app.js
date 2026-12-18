@@ -11,6 +11,9 @@ let clients = [];
 let activeView = "overview";
 let authMode = "login";
 let metricFilter = "";
+let currentPage = 1;
+let pageSize = 50;
+let previousFilterSignature = "";
 
 function isOverdue(item) { return item.status !== "done" && item.due < dataset.today; }
 function isActive(item) { return item.status !== "done"; }
@@ -105,6 +108,9 @@ function renderTable() {
   const status = $("#status-filter")?.value || "";
   const priority = $("#priority-filter")?.value || "";
 
+  const filterSignature = JSON.stringify([search, client, type, status, priority, metricFilter]);
+  if (filterSignature !== previousFilterSignature) { currentPage = 1; previousFilterSignature = filterSignature; }
+
   const filtered = dataset.items.filter((item) => {
     const haystack = [item.id, item.title, item.client, item.brand, item.type, ownerNames(item)]
       .join(" ").toLocaleLowerCase();
@@ -124,6 +130,7 @@ function renderTable() {
   }).sort((a, b) => urgencyScore(a) - urgencyScore(b) || a.due.localeCompare(b.due));
 
   $("#results-count").textContent = filtered.length + " of " + dataset.items.length + " jobs";
+  $("#results-count").dataset.total = String(filtered.length);
   const titles = {attention:"Needs attention", urgent:"Urgent jobs", overdue:"Overdue jobs", completed:"Completed jobs"};
   $("#all-work-title").textContent = client && !metricFilter ? client+" jobs" : (titles[metricFilter] || "All work");
   $("#all-work-subtitle").textContent = client && !metricFilter ? "Showing "+filtered.length+" jobs for "+client+"." :
@@ -134,10 +141,19 @@ function renderTable() {
     "Every job, with the context that matters.";
   $$(".client-nav-item").forEach((link) => link.classList.toggle("active", link.dataset.client === client));
 
-  $("#work-rows").innerHTML = filtered.map((item) =>
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+  currentPage = Math.min(currentPage, pageCount);
+  const startIndex = filtered.length ? (currentPage - 1) * pageSize : 0;
+  const pageItems = filtered.slice(startIndex, startIndex + pageSize);
+  $("#work-rows").innerHTML = pageItems.map((item) =>
     '<tr><td><span class="job-id">'+escapeHtml(item.id)+'</span><b class="job-title">'+escapeHtml(item.title)+'</b><small class="job-brand">'+escapeHtml(item.brand)+'</small></td><td>'+escapeHtml(item.client)+'</td><td>'+escapeHtml(item.type)+'</td><td>'+statusPill(item.status)+'</td><td>'+priorityPill(item.priority)+'</td><td><span class="owner-avatar">'+escapeHtml((item.owners||[]).join(""))+'</span><span class="owner-name">'+escapeHtml(ownerNames(item))+'</span></td><td class="'+(isOverdue(item)?"text-danger":"")+'">'+formatDate(item.due)+(isOverdue(item)?'<small class="overdue-label">OVERDUE</small>':"")+'</td><td><span class="row-arrow">↗</span></td></tr>'
   ).join("");
 
+  $("#pagination-range").textContent = filtered.length ? "Showing " + (startIndex + 1) + "–" + Math.min(startIndex + pageSize, filtered.length) + " of " + filtered.length + " jobs" : "No jobs to show";
+  $("#page-size").value = String(pageSize);
+  const pagination = $("#pagination-controls");
+  pagination.innerHTML = pageCount > 1 ? '<button type="button" class="pagination-button" data-page="prev" '+(currentPage===1?"disabled":"")+' aria-label="Previous page">← Previous</button><div class="pagination-pages">'+Array.from({length:pageCount},(_,index)=>index+1).map((page)=>'<button type="button" class="pagination-button pagination-number '+(page===currentPage?"active":"")+'" data-page="'+page+'" aria-label="Page '+page+'" '+(page===currentPage?'aria-current="page"':"")+' >'+page+'</button>').join("")+'</div><button type="button" class="pagination-button" data-page="next" '+(currentPage===pageCount?"disabled":"")+' aria-label="Next page">Next →</button>' : "";
+  pagination.classList.toggle("hidden", pageCount <= 1);
   $("#empty-state").classList.toggle("hidden", filtered.length !== 0);
   $(".table-wrap").classList.toggle("has-empty", filtered.length === 0);
 }
@@ -250,6 +266,15 @@ async function main() {
     renderTable();
     $("#breadcrumb-current").textContent = "All work";
   }
+  $("#page-size").addEventListener("change", (event) => { pageSize = Number(event.target.value) || 50; currentPage = 1; renderTable(); });
+  $("#pagination-controls").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-page]");
+    if (!button || button.disabled) return;
+    const pageCount = Math.max(1, Math.ceil(Number($("#results-count").dataset.total || 0) / pageSize));
+    const requested = button.dataset.page === "prev" ? currentPage - 1 : button.dataset.page === "next" ? currentPage + 1 : Number(button.dataset.page);
+    currentPage = Math.max(1, Math.min(pageCount, requested));
+    renderTable();
+  });
   $("#clear-filters").addEventListener("click", clearFilters);
   $("#empty-reset").addEventListener("click", clearFilters);
   document.addEventListener("click",(event)=>{
