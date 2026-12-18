@@ -209,6 +209,8 @@ async function main() {
     if(params.get("state")==="empty") dataset={...work,items:[]};
     if(params.get("state")==="overloaded") dataset={...work,items:Array.from({length:5},(_,n)=>work.items.map((item)=>({...item,id:item.id+"-"+(n+1)}))).flat()};
     $("#today-label").textContent=new Date(dataset.today+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}).toUpperCase();
+    const isOverloaded=params.get("state")==="overloaded";
+    $("#dataset-summary").textContent=dataset.items.length+" JOBS · "+clients.length+" CLIENTS · "+(isOverloaded?"5× OVERLOAD PREVIEW":"UPDATED FROM SOURCE DATA");
     renderAll();
   } catch(error) {
     console.error("Workspace initialisation failed:", error);
