@@ -53,12 +53,6 @@ function renderMetrics() {
   $("#metric-overdue").textContent = overdue.length;
   $("#metric-done").textContent = done.length;
   $("#metric-done-detail").textContent = Math.round(done.length / (dataset.items.length || 1) * 100)+"% of all jobs";
-  $("#checkin-review").textContent = active.filter((item) => item.status === "client_review").length;
-  $("#checkin-blocked").textContent = blocked.length;
-  $("#checkin-active").textContent = active.length;
-  $("#checkin-copy").textContent = dataset.items.length
-    ? "This is a live snapshot of "+dataset.items.length+" jobs across "+clients.length+" clients. The supplied data has no activity timestamps, so we show current signals rather than inventing changes since a previous visit."
-    : "There are no jobs in this view. When the workspace has data, this section will surface recent activity and changes.";
 }
 function renderQueue() {
   const queue = sortedAttention(dataset.items).slice(0,6);
@@ -180,7 +174,8 @@ async function main() {
     renderAll();
   } catch(error) {
     console.error("Workspace initialisation failed:", error);
-    $(".page-wrap").innerHTML='<div class="load-error"><h2>Workspace could not start.</h2><p>Check that the data files are available and refresh the page. If you opened the HTML file directly, run the project through a local server.</p><code>'+escapeHtml(error.message)+'</code></div>';
+    const overview = $("#overview");
+    if (overview) overview.insertAdjacentHTML("afterbegin", '<div class="load-error"><h2>Workspace could not finish rendering.</h2><p>The data may have loaded, but part of the interface failed to initialise. Refresh the page after checking the console.</p><code>'+escapeHtml(error.message)+'</code></div>');
   } finally {
     const bootScreen=$("#boot-screen");
     if(bootScreen){
@@ -204,14 +199,6 @@ async function main() {
   });
   $("#open-auth").addEventListener("click",()=>$("#auth-overlay").classList.remove("hidden"));
   $("#profile-button").addEventListener("click",()=>$("#auth-overlay").classList.remove("hidden"));
-  const handoffInput=$("#handoff-input");
-  const handoffStatus=$("#handoff-status");
-  try { handoffInput.value=localStorage.getItem("fieldnotes-tomorrow-note")||""; } catch {}
-  $("#save-handoff").addEventListener("click",()=>{
-    const note=handoffInput.value.trim();
-    try { localStorage.setItem("fieldnotes-tomorrow-note",note); handoffStatus.textContent=note?"Saved for your next check-in.":"Note cleared."; }
-    catch { handoffStatus.textContent="Could not save in this browser."; }
-  });
   $("#close-auth").addEventListener("click",()=>$("#auth-overlay").classList.add("hidden"));
   $("#auth-overlay").addEventListener("click",(event)=>{if(event.target.id==="auth-overlay")$("#auth-overlay").classList.add("hidden");});
   $$(".auth-tab").forEach((tab)=>tab.addEventListener("click",()=>setAuthMode(tab.dataset.auth)));
