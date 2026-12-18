@@ -17,6 +17,7 @@ The Overview is the default landing dashboard and is organised around the three 
 - **Added client progress.** Each client has a completed/total count, completion percentage, remaining jobs and overdue count. Selecting a client filters the full work list.
 - **Added work-type breakdowns.** The categories come directly from the supplied JSON; they are not invented or hard-coded.
 - **Kept the complete All work table.** Search and filters operate on the real dataset, so the summary never becomes a disconnected mockup.
+- **Added pagination to All work.** The table shows 50 jobs per page by default, with 10- and 25-row options. Search and filters apply to the full dataset before pagination, and the page resets when the filter set changes.
 - **Kept a compact deadline outlook beside the action queue.** Upcoming active deadlines are ordered by due date using the dataset's authoritative date.
 - **Added light/dark themes and responsive layouts.** Theme preference is stored locally in the browser; both themes share the same layout geometry.
 - **Added login/signup presentation.** This is a UI preview only; no user accounts, password storage or authentication backend is connected.
