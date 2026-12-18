@@ -579,3 +579,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(prefers-reduced-motion:reduce){
   .mosaic-loader span{animation:none!important;transform:none;opacity:.85}
 }
+
+
+/* Minimal mechanical preloader — keep the motion, remove the copy. */
+.boot-screen{background-image:none;place-items:center}
+.boot-content.boot-minimal{width:min(320px,calc(100% - 64px));display:flex;flex-direction:column;align-items:center;gap:25px;text-align:center}
+.boot-minimal .boot-mark{font-size:31px;line-height:1}
+.boot-minimal .mechanical-progress{width:100%;height:7px;margin:0;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 8px);border:0}
+.boot-minimal .mechanical-progress span{inset:1px auto 1px 0}
+@media(max-width:560px){.boot-content.boot-minimal{width:min(260px,calc(100% - 56px))}}
+@media(prefers-reduced-motion:reduce){.boot-minimal .mechanical-progress span{animation:none!important;width:35%;transform:translateX(80%)}}
