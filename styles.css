@@ -414,3 +414,67 @@ body{background:radial-gradient(ellipse at 12% 8%,color-mix(in srgb,var(--accent
 .pagination-button.active{background:var(--accent);border-color:var(--accent);color:var(--page-bg,#20251d)}
 .pagination-button:disabled{opacity:.38;cursor:not-allowed}
 @media(max-width:700px){.pagination-bar{flex-wrap:wrap;gap:12px}.pagination-range{order:3;width:100%;margin:0}.pagination-controls{margin-left:auto}.pagination-button{min-width:32px;height:32px;padding:0 8px}.pagination-pages{gap:4px}}
+
+
+/* Fieldnotes editorial direction — ink, paper, and a restrained botanical accent. */
+:root{
+  --serif:"Newsreader",Georgia,serif;
+  --sans:"Manrope",Arial,sans-serif;
+  --mono:"IBM Plex Mono",monospace;
+  --bg:#211f1c;
+  --panel:#292622;
+  --panel-2:#302c27;
+  --panel-3:#39332d;
+  --line:#494139;
+  --text:#eee7da;
+  --muted:#aaa092;
+  --faint:#746b60;
+  --accent:#b97861;
+  --accent-ink:#241b18;
+  --red:#d27b68;
+  --amber:#c7a36c;
+  --green:#a1a88c;
+  --blue:#91a6b0;
+  --sidebar-bg:#26231f;
+}
+:root[data-theme="light"]{
+  --bg:#f3eee4;
+  --panel:#faf7ef;
+  --panel-2:#eee8dc;
+  --panel-3:#e6dece;
+  --line:#d8cdbd;
+  --text:#29251f;
+  --muted:#776f63;
+  --faint:#a79c8d;
+  --accent:#945343;
+  --accent-ink:#fff9f0;
+  --red:#a94e40;
+  --amber:#94703e;
+  --green:#657a59;
+  --blue:#597b8a;
+  --sidebar-bg:#eae2d5;
+}
+body{font-family:var(--sans);font-size:13px;line-height:1.58}
+.page-intro h1,.section-heading h2,.outlook-head h3,.client-card h3,.client-detail-row h3,.discipline-card h3,.empty-state h3{font-family:var(--serif);font-weight:450;letter-spacing:-.035em}
+.page-intro h1{font-size:clamp(43px,4.3vw,62px);letter-spacing:-.045em}
+.section-heading h2{font-size:clamp(25px,2.3vw,34px);line-height:1.12}
+.metric-value{font-family:var(--serif);font-weight:450}
+.metric-primary{background:var(--accent);border-color:var(--accent)}
+.metric-primary .metric-foot{color:color-mix(in srgb,var(--accent-ink) 72%,transparent)}
+.brand{font-family:var(--serif);font-weight:600}
+.nav-item.active{background:color-mix(in srgb,var(--accent) 10%,var(--panel));}
+.boot-screen{background:var(--bg);color:var(--text)}
+.boot-mark{border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--text);font-size:42px}
+.boot-mark span,.boot-content h1 span{color:var(--accent)}
+.boot-kicker{color:var(--muted);letter-spacing:.16em}
+.boot-content h1{font-family:var(--serif);font-weight:400;color:var(--text);letter-spacing:-.04em}
+.boot-caption{color:var(--muted);letter-spacing:.06em}
+.boot-glow{display:none}
+.botanical-progress{display:block;width:190px;height:47px;margin:27px auto 9px;overflow:visible}
+.botanical-stem,.botanical-leaf{fill:none;stroke:var(--green);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.botanical-stem{stroke-dasharray:260;stroke-dashoffset:260;animation:grow-stem 1.8s ease forwards}
+.botanical-leaf{fill:color-mix(in srgb,var(--green) 16%,transparent);stroke-dasharray:60;stroke-dashoffset:60;animation:grow-leaf .55s ease forwards;opacity:0}
+.leaf-one{animation-delay:.35s}.leaf-two{animation-delay:.65s}.leaf-three{animation-delay:.9s}.leaf-four{animation-delay:1.15s}.leaf-five{animation-delay:1.4s}
+@keyframes grow-stem{to{stroke-dashoffset:0}}
+@keyframes grow-leaf{to{stroke-dashoffset:0;opacity:1}}
+@media(prefers-reduced-motion:reduce){.botanical-stem,.botanical-leaf{animation:none!important;stroke-dashoffset:0;opacity:1}}
