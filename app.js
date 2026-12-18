@@ -181,6 +181,12 @@ async function main() {
   } catch(error) {
     console.error("Workspace initialisation failed:", error);
     $(".page-wrap").innerHTML='<div class="load-error"><h2>Workspace could not start.</h2><p>Check that the data files are available and refresh the page. If you opened the HTML file directly, run the project through a local server.</p><code>'+escapeHtml(error.message)+'</code></div>';
+  } finally {
+    const bootScreen=$("#boot-screen");
+    if(bootScreen){
+      bootScreen.classList.add("is-leaving");
+      window.setTimeout(()=>bootScreen.remove(),700);
+    }
   }
   try { setTheme(localStorage.getItem("fieldnotes-theme")||"dark"); } catch { setTheme("dark"); }
   $$(".nav-item,[data-view]").forEach((element)=>element.addEventListener("click",(event)=>{event.preventDefault();navigate(element.dataset.view);}));
