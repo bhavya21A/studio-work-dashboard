@@ -589,3 +589,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .boot-minimal .mechanical-progress span{inset:1px auto 1px 0}
 @media(max-width:560px){.boot-content.boot-minimal{width:min(260px,calc(100% - 56px))}}
 @media(prefers-reduced-motion:reduce){.boot-minimal .mechanical-progress span{animation:none!important;width:35%;transform:translateX(80%)}}
+
+
+/* Consistent profile glyph in the sidebar and top bar. */
+.profile-avatar,.avatar-button{display:grid;place-items:center;flex:0 0 auto}
+.profile-avatar svg,.avatar-button svg{display:block;width:17px;height:17px}
+.avatar-button{width:34px;height:34px;padding:0}
