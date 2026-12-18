@@ -175,7 +175,8 @@ function navigate(view) {
   const pages={overview:"#overview","all-work":"#all-work-page",clients:"#clients-page","work-types":"#work-types-page",weekly:"#weekly-page"};
   Object.values(pages).forEach((selector)=>$(selector).classList.add("hidden"));
   $(pages[view]||pages.overview).classList.remove("hidden");
-  $$(".nav-item").forEach((link)=>link.classList.toggle("active",link.dataset.view===view));
+  $$(".nav-item[data-view]").forEach((link)=>link.classList.toggle("active",link.dataset.view===view));
+  if (view !== "all-work") $$(".client-nav-item").forEach((link)=>link.classList.remove("active"));
   $("#breadcrumb-current").textContent=({overview:"Overview","all-work":({attention:"Needs attention",urgent:"Urgent jobs",overdue:"Overdue jobs",completed:"Completed jobs"}[metricFilter]||"All work"),clients:"Clients","work-types":"Work types",weekly:"Weekly pulse"})[view]||"Overview";
   $("#sidebar").classList.remove("mobile-open");
   window.scrollTo({top:0,behavior:"smooth"});
@@ -219,11 +220,11 @@ async function main() {
     }
   }
   try { setTheme(localStorage.getItem("fieldnotes-theme")||"dark"); } catch { setTheme("dark"); }
-  $$(".nav-item,[data-view]").forEach((element)=>element.addEventListener("click",(event)=>{event.preventDefault();navigate(element.dataset.view);}));
+  $$(".nav-item[data-view]").forEach((element)=>element.addEventListener("click",(event)=>{event.preventDefault();navigate(element.dataset.view);}));
   $("#theme-toggle").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
   $("#mobile-menu").addEventListener("click",()=>$("#sidebar").classList.toggle("mobile-open"));
   $("#sidebar-toggle").addEventListener("click",()=>{document.body.classList.toggle("sidebar-collapsed");const collapsed=document.body.classList.contains("sidebar-collapsed");$("#sidebar-toggle").textContent="☰";$("#sidebar-toggle").setAttribute("aria-label",collapsed?"Expand sidebar":"Collapse sidebar");});
-  $("[data-metric-filter]").forEach((card)=>card.addEventListener("click",()=>openMetricFilter(card.dataset.metricFilter)));
+  $$("[data-metric-filter]").forEach((card)=>card.addEventListener("click",()=>openMetricFilter(card.dataset.metricFilter)));
   const filterBar = $(".filter-bar");
   if (filterBar) {
     filterBar.addEventListener("input", (event) => {
