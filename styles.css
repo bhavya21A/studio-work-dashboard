@@ -382,3 +382,17 @@ body{background:radial-gradient(ellipse at 12% 8%,color-mix(in srgb,var(--accent
 @keyframes boot-drift{from{transform:translate3d(0,0,0) scale(.9)}to{transform:translate3d(45px,35px,0) scale(1.12)}}
 @media(max-width:560px){.boot-footer{left:16px;right:16px;bottom:17px;font-size:7px}.boot-mark{margin-bottom:25px}}
 @media(prefers-reduced-motion:reduce){.boot-screen,.boot-loader span,.boot-glow-one,.boot-glow-two{animation:none!important;transition:none!important}}
+
+
+/* Overview hierarchy: keep the three assignment questions unmistakable. */
+.overview-question-heading{margin-top:30px;margin-bottom:16px}
+.overview-question-heading h2{max-width:760px;font:400 clamp(25px,2.7vw,36px)/1.12 var(--serif);letter-spacing:-.7px}
+.overview-question-heading .eyebrow{margin-bottom:9px}
+.overview-progress-heading{margin-top:42px}
+.action-chip{opacity:1;visibility:visible}
+.queue-item .action-chip{transition:background .2s ease,color .2s ease}
+@media(max-width:560px){
+  .overview-question-heading{margin-top:24px}
+  .overview-question-heading h2{font-size:27px}
+  .overview-progress-heading{margin-top:32px}
+}
