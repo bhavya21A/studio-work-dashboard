@@ -24,7 +24,7 @@ The Overview is the default landing dashboard and is organised around the three 
 ## Data and calculations
 
 - Source of truth: `data/work-items.json` and `data/people-and-clients.json`.
-- The dataset's `today` value (`2026-11-20`) remains the fixed reference date for overdue and upcoming calculations. The top-bar date independently shows the visitor's local current date.
+- The dataset's `today` value (`2026-11-20`) remains the fixed reference date for overdue and upcoming calculations. The top-bar date also displays this fixed reference date (FRI, NOV 20).
 - A job is overdue when it is not done and its due date is earlier than `today`.
 - Completion percentage is `done jobs / total jobs` for each client or work type.
 - The priority queue treats priority, deadline proximity, overdue status and blocked status as separate signals.
