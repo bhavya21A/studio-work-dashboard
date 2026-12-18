@@ -514,3 +514,68 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .boot-glow{display:none}
 @media(max-width:560px){.boot-screen{background-position:calc(100% - 20px) 0}.boot-content{width:calc(100% - 44px)}.boot-content h1{margin-bottom:48px;font-size:clamp(46px,13vw,68px)}.boot-edition{font-size:7px}.boot-footer{left:22px;right:22px;bottom:18px;font-size:7px}}
 @media(prefers-reduced-motion:reduce){.mechanical-progress span{animation:none;width:35%;transform:translateX(80%)}.boot-screen,.boot-screen *{transition:none!important}}
+
+
+/* Kinetic mosaic preloader: a quiet mix of modular and organic geometry. */
+.mosaic-loader{
+  width:min(100%,430px);
+  height:116px;
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  grid-auto-rows:22px;
+  gap:7px;
+  margin:0 0 8px;
+}
+.mosaic-loader span{
+  display:block;
+  min-width:0;
+  background:var(--line);
+  opacity:.72;
+  transform:scale(.78) rotate(0deg);
+  animation:mosaic-drift 2.8s cubic-bezier(.45,0,.55,1) infinite;
+  animation-delay:calc(var(--tile,0) * -115ms);
+}
+.mosaic-loader span:nth-child(3n){background:var(--accent)}
+.mosaic-loader span:nth-child(4n){background:var(--green)}
+.mosaic-loader span:nth-child(5n){background:var(--muted)}
+.mosaic-loader .round{border-radius:50%}
+.mosaic-loader .star{clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 94%,50% 71%,21% 94%,32% 57%,2% 35%,39% 35%)}
+.mosaic-loader .diamond{transform:scale(.7) rotate(45deg);border-radius:1px}
+.mosaic-loader .triangle{clip-path:polygon(50% 0%,100% 100%,0 100%)}
+.mosaic-loader .wide{grid-column:span 2}
+.mosaic-loader .tall{grid-row:span 2}
+.mosaic-loader span:nth-child(1){--tile:1}
+.mosaic-loader span:nth-child(2){--tile:2}
+.mosaic-loader span:nth-child(3){--tile:3}
+.mosaic-loader span:nth-child(4){--tile:4}
+.mosaic-loader span:nth-child(5){--tile:5}
+.mosaic-loader span:nth-child(6){--tile:6}
+.mosaic-loader span:nth-child(7){--tile:7}
+.mosaic-loader span:nth-child(8){--tile:8}
+.mosaic-loader span:nth-child(9){--tile:9}
+.mosaic-loader span:nth-child(10){--tile:10}
+.mosaic-loader span:nth-child(11){--tile:11}
+.mosaic-loader span:nth-child(12){--tile:12}
+.mosaic-loader span:nth-child(13){--tile:13}
+.mosaic-loader span:nth-child(14){--tile:14}
+.mosaic-loader span:nth-child(15){--tile:15}
+.mosaic-loader span:nth-child(16){--tile:16}
+.mosaic-loader span:nth-child(17){--tile:17}
+.mosaic-loader span:nth-child(18){--tile:18}
+.mosaic-loader span:nth-child(19){--tile:19}
+.mosaic-loader span:nth-child(20){--tile:20}
+.mosaic-loader span:nth-child(21){--tile:21}
+.mosaic-loader span:nth-child(22){--tile:22}
+.mosaic-loader span:nth-child(23){--tile:23}
+.mosaic-loader span:nth-child(24){--tile:24}
+@keyframes mosaic-drift{
+  0%,100%{opacity:.38;transform:scale(.68) rotate(0deg)}
+  45%{opacity:1;transform:scale(1) rotate(12deg)}
+  72%{opacity:.78;transform:scale(.84) rotate(-8deg)}
+}
+@media(max-width:560px){
+  .mosaic-loader{height:102px;grid-auto-rows:19px;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mosaic-loader span{animation:none!important;transform:none;opacity:.85}
+}
