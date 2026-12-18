@@ -60,25 +60,19 @@
 
       <section class="page-wrap" id="overview">
         <div class="page-intro">
-          <div><p class="eyebrow"><span class="eyebrow-line"></span> STUDIO / OVERVIEW</p><h1>Work in motion<span class="heading-period">.</span></h1><p class="intro-copy">50 jobs across five clients. Start with what needs a decision.</p></div>
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> STUDIO / OVERVIEW</p><h1>Work in motion<span class="heading-period">.</span></h1><p class="intro-copy">A clear view of what needs attention, what happens next and how the studio is progressing.</p></div>
           <div class="intro-aside"><span class="live-dot"></span><span>DATA SNAPSHOT</span><b>20 NOV 2026</b></div>
         </div>
 
-        <section class="metric-grid" aria-label="Production summary">
+        <section class="overview-question" aria-labelledby="attention-heading"><div class="section-heading overview-question-heading"><div><p class="eyebrow">01 / THE IMMEDIATE PICTURE</p><h2 id="attention-heading">What needs attention right now?</h2></div></div></section>
+        <section class="metric-grid" aria-label="Production attention summary">
           <button type="button" class="metric-card metric-primary" data-metric-filter="attention" aria-label="Open jobs needing attention"><div class="metric-top"><span>Needs attention</span><span class="metric-symbol">↗</span></div><div class="metric-value" id="metric-attention">—</div><div class="metric-foot"><span class="metric-alert" id="metric-attention-detail">Urgent, overdue & blocked</span><span class="metric-index">01</span></div><div class="metric-accent"></div></button>
           <button type="button" class="metric-card" data-metric-filter="urgent" aria-label="Open urgent jobs"><div class="metric-top"><span>Urgent jobs</span><span class="metric-symbol">!</span></div><div class="metric-value" id="metric-urgent">—</div><div class="metric-foot"><span>Active priority: urgent</span><span class="metric-index">02</span></div></button>
           <button type="button" class="metric-card" data-metric-filter="overdue" aria-label="Open overdue jobs"><div class="metric-top"><span>Overdue</span><span class="metric-symbol">◷</span></div><div class="metric-value" id="metric-overdue">—</div><div class="metric-foot"><span>Past their due date</span><span class="metric-index">03</span></div></button>
           <button type="button" class="metric-card" data-metric-filter="completed" aria-label="Open completed jobs"><div class="metric-top"><span>Completed</span><span class="metric-symbol">✓</span></div><div class="metric-value" id="metric-done">—</div><div class="metric-foot"><span id="metric-done-detail">Across all clients</span><span class="metric-index">04</span></div></button>
         </section>
 
-        <section class="checkin-panel">
-          <div class="checkin-heading"><div><p class="eyebrow">CURRENT WORKLOAD</p><h2>Studio snapshot<span class="heading-period">.</span></h2></div><span class="snapshot-tag">AS OF 20 NOV 2026</span></div>
-          <div class="checkin-content"><div class="checkin-message"><div><b>Here’s where the studio stands.</b><p id="checkin-copy">The supplied brief contains a current task snapshot, not a timestamped activity log. This summary highlights the live workload without inventing changes.</p></div></div><div class="checkin-stats"><div><b id="checkin-review">—</b><span>Awaiting client review</span></div><div><b id="checkin-blocked">—</b><span>Currently blocked</span></div><div><b id="checkin-active">—</b><span>Still in motion</span></div></div></div>
-        </section>
-
-        <section class="handoff-workspace" aria-label="Shift handoff"><section class="handoff-note" aria-label="Note for tomorrow"><div class="handoff-top"><b>For tomorrow</b><span>STICKY NOTE ✳</span></div><textarea id="handoff-input" rows="3" maxlength="500" placeholder="Leave your next-shift self a note…"></textarea><div class="handoff-bottom"><small>Type or dictate with Wispr Flow.</small><button type="button" class="handoff-save" id="save-handoff">Save note ↗</button></div><small class="handoff-status" id="handoff-status" aria-live="polite"></small></section></section>
-
-        <div class="section-heading"><div><p class="eyebrow">THE NEXT RIGHT THING</p><h2>Priority queue</h2></div><button class="text-link" data-view="all-work">View all work <span>↗</span></button></div>
+        <div class="section-heading overview-question-heading"><div><p class="eyebrow">02 / THE NEXT MOVE</p><h2>What should I or my team do next?</h2><p class="section-description">A prioritised queue with a clear next action for every job.</p></div><button class="text-link" data-view="all-work">View all work <span>↗</span></button></div>
         <section class="workbench-grid">
           <div class="queue-panel">
             <div class="panel-topline"><span>RANKED BY PRIORITY & DEADLINE</span><span id="queue-count">— JOBS</span></div>
@@ -92,6 +86,7 @@
           </aside>
         </section>
 
+        <section class="overview-question overview-progress-heading" aria-labelledby="progress-heading"><div class="section-heading overview-question-heading"><div><p class="eyebrow">03 / THE BIGGER PICTURE</p><h2 id="progress-heading">How is work progressing across clients and work types?</h2></div></div></section>
         <section class="client-section" id="clients">
           <div class="section-heading"><div><p class="eyebrow">THE BIGGER PICTURE</p><h2>Across your clients</h2><p class="section-description">Progress at a glance. Select a client to see their work.</p></div><button class="text-link" data-view="clients">All clients <span>↗</span></button></div>
           <div id="client-grid" class="client-grid"></div>
