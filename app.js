@@ -208,7 +208,7 @@ function openType(name) { metricFilter=""; navigate("all-work"); $("#type-filter
 function setTheme(theme) {
   document.documentElement.dataset.theme=theme;
   $("#theme-icon").textContent=theme==="dark"?"☾":"☼";
-  try { localStorage.setItem("fieldnotes-theme",theme); } catch {}
+  try { localStorage.setItem("fieldnotes-theme-v2",theme); } catch {}
 }
 function setAuthMode(mode) {
   authMode=mode;
@@ -242,7 +242,7 @@ async function main() {
       window.setTimeout(()=>bootScreen.remove(),700);
     }
   }
-  try { setTheme(localStorage.getItem("fieldnotes-theme")||"dark"); } catch { setTheme("dark"); }
+  try { setTheme(localStorage.getItem("fieldnotes-theme-v2")||"light"); } catch { setTheme("light"); }
   $$(".nav-item[data-view]").forEach((element)=>element.addEventListener("click",(event)=>{event.preventDefault();navigate(element.dataset.view);}));
   $("#theme-toggle").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
   $("#mobile-menu").addEventListener("click",()=>$("#sidebar").classList.toggle("mobile-open"));
