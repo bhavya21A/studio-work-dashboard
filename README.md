@@ -22,6 +22,10 @@ The Overview is the default landing dashboard and is organised around the three 
 - **Added light/dark themes and responsive layouts.** Theme preference is stored locally in the browser; both themes share the same layout geometry.
 - **Added login/signup presentation.** This is a UI preview only; no user accounts, password storage or authentication backend is connected.
 
+## Visual direction
+
+The interface uses a restrained Paper / Ink / Signal palette: warm paper and charcoal surfaces, a brick-red signal accent, editorial Newsreader display typography, DM Sans interface text and IBM Plex Mono metadata. The loading screen pairs editorial typography with an indeterminate mechanical progress bar; it does not display a fabricated percentage.
+
 ## Data and calculations
 
 - Source of truth: `data/work-items.json` and `data/people-and-clients.json`.
