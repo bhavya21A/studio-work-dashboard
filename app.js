@@ -99,25 +99,60 @@ function renderTypes() {
   $("#types-detail").innerHTML=types.map((entry)=>'<button class="discipline-card" data-type="'+escapeHtml(entry.type)+'"><span class="discipline-count">'+entry.items+'</span><h3>'+escapeHtml(entry.type)+'</h3><div class="discipline-meta"><span>'+entry.done+' done</span><span>'+entry.active+' active</span><span>'+entry.urgent+' urgent</span></div><div class="progress-track"><span style="width:'+(entry.done/(entry.items||1)*100)+'%"></span></div></button>').join("");
 }
 function renderTable() {
-  const search=$("#search-input").value.toLowerCase().trim();
-  const client=$("#client-filter").value, type=$("#type-filter").value, status=$("#status-filter").value, priority=$("#priority-filter").value;
-  const filtered=dataset.items.filter((item)=>{
-    const haystack=[item.id,item.title,item.client,item.brand,item.type,ownerNames(item)].join(" ").toLowerCase();
-    const metricMatch = !metricFilter || (metricFilter==="attention" ? (isActive(item) && (isOverdue(item) || item.status==="blocked" || item.priority==="urgent")) : metricFilter==="urgent" ? (isActive(item) && item.priority==="urgent") : metricFilter==="overdue" ? isOverdue(item) : metricFilter==="completed" ? item.status==="done" : true);
-    return metricMatch&&(!search||haystack.includes(search))&&(!client||item.client===client)&&(!type||item.type===type)&&(!status||item.status===status)&&(!priority||item.priority===priority);
-  }).sort((a,b)=>urgencyScore(a)-urgencyScore(b)||a.due.localeCompare(b.due));
-  $("#results-count").textContent=filtered.length+" of "+dataset.items.length+" jobs";
-  const titles={attention:"Needs attention",urgent:"Urgent jobs",overdue:"Overdue jobs",completed:"Completed jobs"};
-  $("#all-work-title").textContent=titles[metricFilter]||"All work";
-  $("#all-work-subtitle").textContent=metricFilter==="attention"?"Urgent, overdue and blocked jobs that need a decision.":metricFilter==="urgent"?"Active jobs marked urgent, across all clients.":metricFilter==="overdue"?"Active jobs past their due date.":metricFilter==="completed"?"Jobs marked complete across all clients.":"Every job, with the context that matters.";
-  $("#work-rows").innerHTML=filtered.map((item)=>'<tr><td><span class="job-id">'+escapeHtml(item.id)+'</span><b class="job-title">'+escapeHtml(item.title)+'</b><small class="job-brand">'+escapeHtml(item.brand)+'</small></td><td>'+escapeHtml(item.client)+'</td><td>'+escapeHtml(item.type)+'</td><td>'+statusPill(item.status)+'</td><td>'+priorityPill(item.priority)+'</td><td><span class="owner-avatar">'+escapeHtml((item.owners||[]).join(""))+'</span><span class="owner-name">'+escapeHtml(ownerNames(item))+'</span></td><td class="'+(isOverdue(item)?"text-danger":"")+'">'+formatDate(item.due)+(isOverdue(item)?'<small class="overdue-label">OVERDUE</small>':"")+'</td><td><span class="row-arrow">↗</span></td></tr>').join("");
-  $("#empty-state").classList.toggle("hidden",filtered.length!==0);
-  $(".table-wrap").classList.toggle("has-empty",filtered.length===0);
+  const search = ($("#search-input")?.value || "").toLocaleLowerCase().trim();
+  const client = $("#client-filter")?.value || "";
+  const type = $("#type-filter")?.value || "";
+  const status = $("#status-filter")?.value || "";
+  const priority = $("#priority-filter")?.value || "";
+
+  const filtered = dataset.items.filter((item) => {
+    const haystack = [item.id, item.title, item.client, item.brand, item.type, ownerNames(item)]
+      .join(" ").toLocaleLowerCase();
+    const metricMatch = !metricFilter || (
+      metricFilter === "attention" ? isActive(item) && (isOverdue(item) || item.status === "blocked" || item.priority === "urgent") :
+      metricFilter === "urgent" ? isActive(item) && item.priority === "urgent" :
+      metricFilter === "overdue" ? isOverdue(item) :
+      metricFilter === "completed" ? item.status === "done" : true
+    );
+
+    return metricMatch &&
+      (!search || haystack.includes(search)) &&
+      (!client || item.client === client) &&
+      (!type || item.type === type) &&
+      (!status || item.status === status) &&
+      (!priority || item.priority === priority);
+  }).sort((a, b) => urgencyScore(a) - urgencyScore(b) || a.due.localeCompare(b.due));
+
+  $("#results-count").textContent = filtered.length + " of " + dataset.items.length + " jobs";
+  const titles = {attention:"Needs attention", urgent:"Urgent jobs", overdue:"Overdue jobs", completed:"Completed jobs"};
+  $("#all-work-title").textContent = titles[metricFilter] || "All work";
+  $("#all-work-subtitle").textContent = metricFilter === "attention" ? "Urgent, overdue and blocked jobs that need a decision." :
+    metricFilter === "urgent" ? "Active jobs marked urgent, across all clients." :
+    metricFilter === "overdue" ? "Active jobs past their due date." :
+    metricFilter === "completed" ? "Jobs marked complete across all clients." :
+    "Every job, with the context that matters.";
+
+  $("#work-rows").innerHTML = filtered.map((item) =>
+    '<tr><td><span class="job-id">'+escapeHtml(item.id)+'</span><b class="job-title">'+escapeHtml(item.title)+'</b><small class="job-brand">'+escapeHtml(item.brand)+'</small></td><td>'+escapeHtml(item.client)+'</td><td>'+escapeHtml(item.type)+'</td><td>'+statusPill(item.status)+'</td><td>'+priorityPill(item.priority)+'</td><td><span class="owner-avatar">'+escapeHtml((item.owners||[]).join(""))+'</span><span class="owner-name">'+escapeHtml(ownerNames(item))+'</span></td><td class="'+(isOverdue(item)?"text-danger":"")+'">'+formatDate(item.due)+(isOverdue(item)?'<small class="overdue-label">OVERDUE</small>':"")+'</td><td><span class="row-arrow">↗</span></td></tr>'
+  ).join("");
+
+  $("#empty-state").classList.toggle("hidden", filtered.length !== 0);
+  $(".table-wrap").classList.toggle("has-empty", filtered.length === 0);
 }
 function populateFilters() {
-  $("#client-filter").innerHTML='<option value="">All clients</option>'+clients.map((c)=>'<option>'+escapeHtml(c.name)+'</option>').join("");
-  $("#type-filter").innerHTML='<option value="">All work types</option>'+[...new Set(dataset.items.map((i)=>i.type))].sort().map((t)=>'<option>'+escapeHtml(t)+'</option>').join("");
-  $("#all-work-subtitle").textContent=dataset.items.length+" jobs across "+clients.length+" clients · sorted by what needs attention first";
+  const clientFilter = $("#client-filter");
+  const typeFilter = $("#type-filter");
+  if (!clientFilter || !typeFilter) return;
+
+  clientFilter.replaceChildren(new Option("All clients", ""));
+  clients.forEach((client) => clientFilter.add(new Option(client.name, client.name)));
+
+  typeFilter.replaceChildren(new Option("All work types", ""));
+  [...new Set(dataset.items.map((item) => item.type).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b))
+    .forEach((type) => typeFilter.add(new Option(type, type)));
+
+  $("#all-work-subtitle").textContent = dataset.items.length+" jobs across "+clients.length+" clients · sorted by what needs attention first";
 }
 function renderWeekly() {
   const active=dataset.items.filter(isActive);
@@ -189,9 +224,28 @@ async function main() {
   $("#mobile-menu").addEventListener("click",()=>$("#sidebar").classList.toggle("mobile-open"));
   $("#sidebar-toggle").addEventListener("click",()=>{document.body.classList.toggle("sidebar-collapsed");const collapsed=document.body.classList.contains("sidebar-collapsed");$("#sidebar-toggle").textContent="☰";$("#sidebar-toggle").setAttribute("aria-label",collapsed?"Expand sidebar":"Collapse sidebar");});
   $("[data-metric-filter]").forEach((card)=>card.addEventListener("click",()=>openMetricFilter(card.dataset.metricFilter)));
-  ["search-input","client-filter","type-filter","status-filter","priority-filter"].forEach((id)=>$("#"+id).addEventListener(id==="search-input"?"input":"change",renderTable));
-  $("#clear-filters").addEventListener("click",clearFilters); $("#empty-reset").addEventListener("click",clearFilters);
-  function clearFilters(){metricFilter="";["search-input","client-filter","type-filter","status-filter","priority-filter"].forEach((id)=>$("#"+id).value="");renderTable();$("#breadcrumb-current").textContent="All work";}
+  const filterBar = $(".filter-bar");
+  if (filterBar) {
+    filterBar.addEventListener("input", (event) => {
+      if (event.target.matches("#search-input")) renderTable();
+    });
+    filterBar.addEventListener("change", (event) => {
+      if (event.target.matches("select")) renderTable();
+    });
+  }
+
+  function clearFilters(event) {
+    event?.preventDefault();
+    metricFilter = "";
+    ["search-input", "client-filter", "type-filter", "status-filter", "priority-filter"].forEach((id) => {
+      const control = $("#"+id);
+      if (control) control.value = "";
+    });
+    renderTable();
+    $("#breadcrumb-current").textContent = "All work";
+  }
+  $("#clear-filters").addEventListener("click", clearFilters);
+  $("#empty-reset").addEventListener("click", clearFilters);
   document.addEventListener("click",(event)=>{
     const clientButton=event.target.closest("[data-client]"); const typeButton=event.target.closest("[data-type]");
     if(clientButton) openClient(clientButton.dataset.client);
