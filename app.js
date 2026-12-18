@@ -132,7 +132,7 @@ function renderTable() {
     metricFilter === "overdue" ? "Active jobs past their due date." :
     metricFilter === "completed" ? "Jobs marked complete across all clients." :
     "Every job, with the context that matters.";
-  $(".client-nav-item").forEach((link) => link.classList.toggle("active", link.dataset.client === client));
+  $$(".client-nav-item").forEach((link) => link.classList.toggle("active", link.dataset.client === client));
 
   $("#work-rows").innerHTML = filtered.map((item) =>
     '<tr><td><span class="job-id">'+escapeHtml(item.id)+'</span><b class="job-title">'+escapeHtml(item.title)+'</b><small class="job-brand">'+escapeHtml(item.brand)+'</small></td><td>'+escapeHtml(item.client)+'</td><td>'+escapeHtml(item.type)+'</td><td>'+statusPill(item.status)+'</td><td>'+priorityPill(item.priority)+'</td><td><span class="owner-avatar">'+escapeHtml((item.owners||[]).join(""))+'</span><span class="owner-name">'+escapeHtml(ownerNames(item))+'</span></td><td class="'+(isOverdue(item)?"text-danger":"")+'">'+formatDate(item.due)+(isOverdue(item)?'<small class="overdue-label">OVERDUE</small>':"")+'</td><td><span class="row-arrow">↗</span></td></tr>'
