@@ -235,12 +235,6 @@ async function main() {
     console.error("Workspace initialisation failed:", error);
     const overview = $("#overview");
     if (overview) overview.insertAdjacentHTML("afterbegin", '<div class="load-error"><h2>Workspace could not finish rendering.</h2><p>The data may have loaded, but part of the interface failed to initialise. Refresh the page after checking the console.</p><code>'+escapeHtml(error.message)+'</code></div>');
-  } finally {
-    const bootScreen=$("#boot-screen");
-    if(bootScreen){
-      bootScreen.classList.add("is-leaving");
-      window.setTimeout(()=>bootScreen.remove(),700);
-    }
   }
   try { setTheme(localStorage.getItem("fieldnotes-theme-v2")||"light"); } catch { setTheme("light"); }
   $$(".nav-item[data-view]").forEach((element)=>element.addEventListener("click",(event)=>{event.preventDefault();navigate(element.dataset.view);}));
