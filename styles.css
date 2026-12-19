@@ -595,3 +595,33 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .profile-avatar,.avatar-button{display:grid;place-items:center;flex:0 0 auto}
 .profile-avatar svg,.avatar-button svg{display:block;width:17px;height:17px}
 .avatar-button{width:34px;height:34px;padding:0}
+
+
+/* Acid lime / citrus signal palette */
+:root{
+  --accent:#d8f36a;
+  --accent-ink:#202719;
+  --amber:#e8dc62;
+  --green:#a8cf59;
+  --red:#d98270;
+  --blue:#9bb7c6;
+}
+:root[data-theme="light"]{
+  --accent:#789a2d;
+  --accent-ink:#fffef5;
+  --amber:#a88e1d;
+  --green:#668d36;
+  --red:#b84f3c;
+  --blue:#587b8c;
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 8%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 38%),
+    radial-gradient(ellipse at 88% 78%,color-mix(in srgb,var(--amber) 8%,transparent),transparent 35%),
+    var(--bg);
+  background-attachment:fixed;
+}
+.metric-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.metric-primary .metric-foot,.metric-primary .metric-top,.metric-primary .metric-value{color:var(--accent-ink)}
+.progress-track span,.type-bar i{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 62%,var(--amber)))}
+.button-primary{background:linear-gradient(120deg,var(--accent),color-mix(in srgb,var(--accent) 72%,var(--amber)));color:var(--accent-ink)}
